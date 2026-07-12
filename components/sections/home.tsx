@@ -129,70 +129,113 @@ export const HomeSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
-                className="mb-14 mt-4 md:mt-8 max-w-4xl"
+                className="mb-14 mt-0 w-full flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16 justify-between"
             >
-                {/* Status Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium mb-8 text-slate-700 dark:text-slate-300 shadow-sm">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                    </span>
-                    Available for new opportunities
-                </div>
-                
-                {/* Typography */}
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] mb-6 text-slate-900 dark:text-white">
-                    Hi, I&apos;m <br className="hidden md:block" />
-                    <span className="text-blue-600 dark:text-blue-400">
-                        Dwi Lutfi Taufiq Ihsani.
-                    </span>
-                </h1>
-                
-                <div className="text-2xl md:text-3xl lg:text-4xl text-slate-600 dark:text-slate-300 font-semibold h-12 flex items-center mb-6">
-                    <span className="shrink-0">I build</span>
-                    <div className="ml-3 relative w-full min-w-0 sm:min-w-[300px] md:min-w-[450px] overflow-hidden h-full flex items-center">
-                        <AnimatePresence mode="wait">
-                            <motion.span
-                                key={currentRoleIndex}
-                                initial={{ y: 20, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                exit={{ y: -20, opacity: 0 }}
-                                transition={{ duration: 0.3 }}
-                                className="absolute left-0 text-slate-900 dark:text-white whitespace-nowrap"
-                            >
-                                {roles[currentRoleIndex]}
-                            </motion.span>
-                        </AnimatePresence>
+                {/* Left Side (Text) */}
+                <div className="flex-1 max-w-3xl">
+                    {/* Status Badge */}
+                    <div className="inline-flex items-center gap-2 px-4 py-2 border-4 border-black dark:border-white bg-[#a3ff12] text-sm font-black uppercase tracking-tighter mb-8 text-black shadow-neo">
+                        <span className="relative flex h-3 w-3">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-black opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-3 w-3 bg-black"></span>
+                        </span>
+                        Available for work
                     </div>
-                </div>
-
-                <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 font-light leading-relaxed max-w-3xl mb-10">
-                    A dedicated Software Engineer and <strong className="font-semibold text-slate-900 dark:text-slate-200">Cum Laude</strong> graduate from <strong className="font-semibold text-slate-900 dark:text-slate-200">Telkom University Surabaya</strong>. 
-                    I specialize in bridging the gap between innovative design and robust engineering, architecting high-performance solutions across <strong className="font-medium text-slate-800 dark:text-slate-300">Fullstack Web</strong>, <strong className="font-medium text-slate-800 dark:text-slate-300">Mobile</strong>, and <strong className="font-medium text-slate-800 dark:text-slate-300">AI integrations</strong>. 
-                    Driven by a passion for clean code and scalable architecture, I transform complex challenges into elegant digital experiences.
-                </p>
-
-                {/* Actions */}
-                <div className="flex flex-wrap items-center gap-4">
-                    <a href="/CV-DwiLutfi.pdf" download className="cursor-target">
-                        <Button className="rounded-lg h-12 px-6 shadow-md hover:shadow-lg transition-all bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 border-0 text-base font-medium cursor-target">
-                            <Download size={18} className="mr-2" /> 
-                            Download CV
-                        </Button>
-                    </a>
-                    <Button variant="outline" className="rounded-lg h-12 px-6 border-slate-300 dark:border-slate-700 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-base font-medium text-slate-700 dark:text-slate-300 cursor-target" onClick={() => router.push('/projects')}>
-                        View Projects
-                        <ArrowRight size={18} className="ml-2" />
-                    </Button>
                     
-                    <div className="flex items-center gap-3 ml-2 md:ml-4">
-                        <Link href="https://github.com/tetraxion" target="_blank" rel="noopener noreferrer" className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-target">
-                            <FaGithub size={22} />
-                        </Link>
-                        <Link href="https://www.linkedin.com/in/dwi-lutfi-988026277/" target="_blank" rel="noopener noreferrer" className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-target">
-                            <FaLinkedin size={22} />
-                        </Link>
+                    {/* Typography */}
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter leading-none mb-8 text-black dark:text-white">
+                        Hi, I&apos;m <br className="hidden md:block" />
+                        <span className="bg-[#ff60b6] dark:bg-pink-500 px-4 py-2 border-4 border-black dark:border-white inline-block rotate-[-1deg] shadow-neo">
+                            Dwi Lutfi
+                        </span>
+                    </h1>
+                    
+                    <div className="text-xl md:text-2xl lg:text-3xl text-black dark:text-white font-black uppercase tracking-tighter h-12 flex items-center mb-6">
+                        <span className="shrink-0">I build</span>
+                        <div className="ml-3 relative w-full min-w-0 sm:min-w-[300px] md:min-w-[450px] overflow-hidden h-full flex items-center">
+                            <AnimatePresence mode="wait">
+                                <motion.span
+                                    key={currentRoleIndex}
+                                    initial={{ y: 20, opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    exit={{ y: -20, opacity: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="absolute left-0 bg-[#12d8ff] border-4 border-black dark:border-white px-3 py-1 text-black whitespace-nowrap shadow-neo"
+                                >
+                                    {roles[currentRoleIndex]}
+                                </motion.span>
+                            </AnimatePresence>
+                        </div>
                     </div>
+
+                    <p className="text-sm md:text-base text-black/80 dark:text-white/80 font-bold leading-relaxed max-w-2xl mb-10">
+                        A dedicated Software Engineer and <strong className="bg-[#ffdd00] border-2 border-black dark:border-white px-1 text-black">Cum Laude</strong> graduate from <strong className="bg-[#ffdd00] border-2 border-black dark:border-white px-1 text-black">Telkom University Surabaya</strong>. 
+                        I specialize in bridging the gap between innovative design and robust engineering, architecting high-performance solutions across <strong className="font-black text-black dark:text-white">Fullstack Web</strong>, <strong className="font-black text-black dark:text-white">Mobile</strong>, and <strong className="font-black text-black dark:text-white">AI integrations</strong>. 
+                        Driven by a passion for clean code and scalable architecture, I transform complex challenges into elegant digital experiences.
+                    </p>
+
+                    {/* Actions */}
+                    <div className="flex flex-wrap items-center gap-4">
+                        <a href="/CV-DwiLutfi.pdf" download className="cursor-target">
+                            <Button className="rounded-none h-12 px-6 border-4 border-black dark:border-white bg-[#ff60b6] text-black hover:bg-[#ff60b6]/80 shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all text-base font-black uppercase tracking-tighter cursor-target">
+                                <Download size={18} className="mr-2" /> 
+                                Download CV
+                            </Button>
+                        </a>
+                        <Button variant="outline" className="rounded-none h-12 px-6 border-4 border-black dark:border-white bg-white dark:bg-slate-900 hover:bg-[#a3ff12] dark:hover:bg-[#a3ff12] hover:text-black shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all text-base font-black uppercase tracking-tighter text-black dark:text-white cursor-target" onClick={() => router.push('/projects')}>
+                            View Projects
+                            <ArrowRight size={18} className="ml-2" />
+                        </Button>
+                        
+                        <div className="flex items-center gap-3 ml-2 md:ml-4">
+                            <Link href="https://github.com/tetraxion" target="_blank" rel="noopener noreferrer" className="p-3 border-4 border-black dark:border-white bg-white dark:bg-slate-900 hover:bg-[#ffdd00] shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all text-black dark:text-white cursor-target">
+                                <FaGithub size={22} />
+                            </Link>
+                            <Link href="https://www.linkedin.com/in/dwi-lutfi-988026277/" target="_blank" rel="noopener noreferrer" className="p-3 border-4 border-black dark:border-white bg-white dark:bg-slate-900 hover:bg-[#12d8ff] shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all text-black dark:text-white cursor-target">
+                                <FaLinkedin size={22} />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Right Side (Graphic/Interactive Element) */}
+                <div className="hidden lg:flex w-full lg:w-[400px] flex-col gap-6 mt-8 lg:mt-0 relative">
+                     {/* Code Block Terminal */}
+                     <motion.div 
+                        animate={{ y: [0, -10, 0] }} 
+                        transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                        className="w-full bg-[#ffdd00] border-4 border-black p-5 shadow-neo-lg rotate-[2deg] hover:rotate-[0deg] transition-transform duration-300 z-10"
+                     >
+                         <div className="flex gap-2 mb-4 border-b-4 border-black pb-4">
+                             <div className="w-4 h-4 rounded-full bg-[#ff60b6] border-2 border-black"></div>
+                             <div className="w-4 h-4 rounded-full bg-[#12d8ff] border-2 border-black"></div>
+                             <div className="w-4 h-4 rounded-full bg-[#a3ff12] border-2 border-black"></div>
+                         </div>
+                         <div className="font-mono text-sm font-bold text-black space-y-2">
+                             <p><span className="text-pink-600">const</span> engineer = <span className="text-blue-600">new</span> <span className="text-black">Developer</span>();</p>
+                             <p>engineer.<span className="text-blue-600">setSkills</span>([</p>
+                             <p className="pl-4">&apos;Laravel&apos;, &apos;Next.js&apos;,</p>
+                             <p className="pl-4">&apos;Flutter&apos;, &apos;AI&apos;</p>
+                             <p>]);</p>
+                             <p className="mt-4 text-black/60">// Always building...</p>
+                             <p className="animate-pulse">_</p>
+                         </div>
+                     </motion.div>
+
+                     {/* Secondary floating badge */}
+                     <motion.div 
+                        animate={{ y: [0, 10, 0] }} 
+                        transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+                        className="w-[80%] ml-auto bg-[#12d8ff] border-4 border-black p-4 shadow-neo rotate-[-3deg] hover:rotate-[0deg] transition-transform duration-300 flex items-center gap-4 z-0"
+                     >
+                         <div className="p-3 bg-white border-4 border-black">
+                             <FaCode size={24} className="text-black" />
+                         </div>
+                         <div className="flex-1">
+                             <p className="font-black uppercase tracking-tighter text-black text-sm">Clean Code</p>
+                             <p className="font-bold text-xs text-black/70">Scalable Arch</p>
+                         </div>
+                     </motion.div>
                 </div>
             </motion.section>
 
@@ -206,10 +249,10 @@ export const HomeSection = () => {
             >
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                        { value: "12+", label: "Projects Built", color: "text-blue-500" },
-                        { value: "5+", label: "Work Experience", color: "text-emerald-500" },
-                        { value: "25+", label: "Technologies", color: "text-orange-500" },
-                        { value: "3.82", label: "GPA (Cum Laude)", color: "text-slate-500" },
+                        { value: "12+", label: "Projects Built", color: "text-black", bg: "bg-[#12d8ff]" },
+                        { value: "5+", label: "Work Experience", color: "text-black", bg: "bg-[#a3ff12]" },
+                        { value: "25+", label: "Technologies", color: "text-black", bg: "bg-[#ffdd00]" },
+                        { value: "3.82", label: "GPA Score", color: "text-black", bg: "bg-[#ff60b6]" },
                     ].map((stat, idx) => (
                         <motion.div
                             key={stat.label}
@@ -217,12 +260,12 @@ export const HomeSection = () => {
                             whileInView={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.4, delay: idx * 0.08 }}
                             viewport={{ once: true }}
-                            className="relative p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-500 transition-all duration-300 text-center group overflow-hidden"
+                            className={`relative p-5 border-4 border-black dark:border-white ${stat.bg} shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all text-center group overflow-hidden`}
                         >
-                            <p className={`relative text-3xl md:text-4xl font-extrabold ${stat.color} mb-1 group-hover:scale-110 transition-transform duration-300`}>
+                            <p className={`relative text-3xl md:text-4xl font-black ${stat.color} mb-1 tracking-tighter uppercase italic`}>
                                 {stat.value}
                             </p>
-                            <p className="relative text-sm text-slate-500 dark:text-slate-400 font-medium">{stat.label}</p>
+                            <p className="text-xs font-black uppercase tracking-widest text-black/70">{stat.label}</p>
                         </motion.div>
                     ))}
                 </div>
@@ -237,10 +280,10 @@ export const HomeSection = () => {
                 className="mb-24"
             >
                 <div className="flex items-center mb-10">
-                    <div className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 mr-4 shadow-sm">
-                        <FaCode size={20} className="text-slate-700 dark:text-slate-300" />
+                    <div className="p-2.5 border-4 border-black dark:border-white bg-[#ffdd00] mr-4 shadow-neo text-black">
+                        <FaCode size={20} />
                     </div>
-                    <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Technical Skills</h2>
+                    <h2 className="text-2xl font-black uppercase tracking-tighter text-black dark:text-white">Technical Skills</h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
@@ -253,12 +296,12 @@ export const HomeSection = () => {
                             viewport={{ once: true }}
                             className="h-full"
                         >
-                            <div className="relative h-full p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-500 transition-all overflow-hidden group/skill">
+                            <div className="relative h-full p-6 border-4 border-black dark:border-white bg-white dark:bg-slate-900 shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all group/skill">
                                 <div className="relative flex items-center gap-3 mb-6">
-                                    <span className={`p-2 rounded-lg ${category.bg} ${category.color}`}>
+                                    <span className={`p-2 border-2 border-black dark:border-white ${category.bg} text-black`}>
                                         {category.icon}
                                     </span>
-                                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{category.title}</h3>
+                                    <h3 className="text-xl font-black uppercase tracking-tighter text-black dark:text-white">{category.title}</h3>
                                 </div>
                                 
                                 <div className="flex flex-wrap gap-2.5">
@@ -267,9 +310,9 @@ export const HomeSection = () => {
                                         return (
                                             <div 
                                                 key={skill.name} 
-                                                className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-100 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-500 transition-colors"
+                                                className="flex items-center gap-2 px-3 py-2 border-2 border-black dark:border-white bg-[#fffbea] dark:bg-slate-700 text-sm font-black uppercase tracking-tighter text-black dark:text-white hover:bg-[#ffdd00] transition-colors"
                                             >
-                                                <Icon size={16} className={`${category.color} opacity-80`} />
+                                                <Icon size={16} />
                                                 {skill.name}
                                             </div>
                                         );
@@ -289,10 +332,10 @@ export const HomeSection = () => {
                 viewport={{ once: true, margin: "-100px" }}
             >
                 <div className="flex items-center mb-10">
-                    <div className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 mr-4 shadow-sm">
-                        <LayoutPanelLeft strokeWidth={2} size={20} className="text-slate-700 dark:text-slate-300" />
+                    <div className="p-2.5 border-4 border-black dark:border-white bg-[#12d8ff] mr-4 shadow-neo text-black">
+                        <LayoutPanelLeft strokeWidth={2} size={20} />
                     </div>
-                    <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Explore More</h2>
+                    <h2 className="text-2xl font-black uppercase tracking-tighter text-black dark:text-white">Explore More</h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -311,19 +354,19 @@ export const HomeSection = () => {
                                 `}
                             >
                                 <Link href={sec.href} className="block h-full outline-none cursor-target group">
-                                    <div className="relative overflow-hidden h-full p-8 rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-500 transition-all flex flex-col justify-between">
+                                    <div className="relative overflow-hidden h-full p-8 border-4 border-black dark:border-white bg-white dark:bg-slate-900 shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex flex-col justify-between">
                                         <div className="relative">
                                             <div className="flex items-center justify-between mb-6">
-                                                <div className={`p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/60 ${sec.color}`}>
+                                                <div className={`p-3 border-4 border-black dark:border-white bg-[#ffdd00] text-black`}>
                                                     <sec.icon size={24} />
                                                 </div>
-                                                <ArrowRight size={20} className="text-slate-400 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                                                <ArrowRight size={24} className="text-black dark:text-white" />
                                             </div>
                                             
-                                            <h3 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                            <h3 className="text-2xl font-black uppercase tracking-tighter mb-3 text-black dark:text-white">
                                                 {sec.title}
                                             </h3>
-                                            <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+                                            <p className="text-black/70 dark:text-white/70 text-lg font-bold">
                                                 {sec.desc}
                                             </p>
                                         </div>
@@ -333,7 +376,7 @@ export const HomeSection = () => {
                                                 {projects.slice(0, 2).map((project, i) => (
                                                     <div 
                                                         key={project.slug} 
-                                                        className={`relative flex-1 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 cursor-target ${i===1 ? 'hidden md:block' : ''}`}
+                                                        className={`relative flex-1 overflow-hidden border-4 border-black dark:border-white bg-slate-100 dark:bg-slate-800 cursor-target shadow-neo ${i===1 ? 'hidden md:block' : ''}`}
                                                         onClick={(e) => {
                                                             e.preventDefault();
                                                             router.push(`/projects/${project.slug}`);

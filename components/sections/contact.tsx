@@ -12,8 +12,8 @@ const contacts = [
     icon: <SiGmail />,
     link: "mailto:lutfid955@gmail.com",
     btn: "Send an Email",
-    bg: "bg-white/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-700/60",
-    glow: "hover:border-red-500 dark:hover:border-red-500 text-slate-900 dark:text-white",
+    bg: "bg-[#ff60b6]",
+    glow: "text-black",
   },
   {
     title: "Follow My Story",
@@ -21,8 +21,8 @@ const contacts = [
     icon: <FaInstagram />,
     link: "https://www.instagram.com/lutfid955/",
     btn: "Go to Instagram",
-    bg: "bg-white/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-700/60",
-    glow: "hover:border-pink-500 dark:hover:border-pink-500 text-slate-900 dark:text-white",
+    bg: "bg-[#a3ff12]",
+    glow: "text-black",
   },
   {
     title: "Professional Network",
@@ -30,8 +30,8 @@ const contacts = [
     icon: <FaLinkedin />,
     link: "https://www.linkedin.com/in/dwi-lutfi-988026277/",
     btn: "Go to LinkedIn",
-    bg: "bg-white/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-700/60",
-    glow: "hover:border-blue-500 dark:hover:border-blue-500 text-slate-900 dark:text-white",
+    bg: "bg-[#12d8ff]",
+    glow: "text-black",
   },
   {
     title: "Discover My Code",
@@ -39,8 +39,8 @@ const contacts = [
     icon: <FaGithub />,
     link: "https://github.com/tetraxion",
     btn: "Go to GitHub",
-    bg: "bg-white/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-700/60",
-    glow: "hover:border-slate-900 dark:hover:border-slate-400 text-slate-900 dark:text-white",
+    bg: "bg-[#ffdd00]",
+    glow: "text-black",
   },
 ];
 
@@ -92,19 +92,19 @@ const ContactCard = ({ contact }: { contact: (typeof contacts)[0] }) => {
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      className={`relative rounded-2xl p-8 flex flex-col justify-between border backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-500 cursor-target min-h-[220px] ${contact.bg} ${contact.glow}`}
+      className={`relative border-4 border-black dark:border-white p-8 flex flex-col justify-between transition-all duration-300 cursor-target min-h-[220px] shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] ${contact.bg} ${contact.glow}`}
     >
-      <div style={{ transform: "translateZ(50px)" }} className="flex justify-end text-slate-200 dark:text-slate-800 text-5xl">
+      <div style={{ transform: "translateZ(50px)" }} className="flex justify-end text-black text-5xl">
         {contact.icon}
       </div>
       
       <div>
-        <h3 className="text-xl font-bold mb-2" style={{ transform: "translateZ(40px)" }}>{contact.title}</h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed" style={{ transform: "translateZ(30px)" }}>{contact.desc}</p>
+        <h3 className="text-2xl font-black uppercase tracking-tighter mb-2 text-black" style={{ transform: "translateZ(40px)" }}>{contact.title}</h3>
+        <p className="text-sm font-bold text-black/70 leading-relaxed" style={{ transform: "translateZ(30px)" }}>{contact.desc}</p>
       </div>
 
       <div className="flex items-center justify-between mt-6">
-        <span className="flex items-center gap-2 text-sm font-medium" style={{ transform: "translateZ(40px)" }}>
+        <span className="flex items-center gap-2 text-sm font-black uppercase tracking-tighter text-black" style={{ transform: "translateZ(40px)" }}>
           {contact.btn}
           <ArrowUpRight size={16} />
         </span>
@@ -122,19 +122,37 @@ export const ContactSection = () => {
       transition={{ duration: 0.6 }}
       className="mb-12 md:mt-5"
     >
-      {/* Header */}
-      <div className="flex items-center gap-3 mb-3">
-        <div className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 shadow-sm">
-          <MessageCircle size={20} className="text-blue-500" />
-        </div>
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Get in Touch</h1>
-        </div>
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 mb-8">
+          <div className="flex-1 max-w-lg">
+            {/* Header */}
+            <div className="flex items-center gap-3 mb-3">
+              <div className="p-2.5 border-4 border-black dark:border-white bg-[#12d8ff] shadow-neo text-black">
+                <MessageCircle size={20} />
+              </div>
+              <div>
+                <h1 className="text-3xl font-black uppercase tracking-tighter text-black dark:text-white">Get in Touch</h1>
+              </div>
+            </div>
+            <p className="text-black/70 dark:text-white/70 font-bold max-w-lg">
+              I&apos;m currently available for freelance work and open to discussing new projects. Let&apos;s create something amazing together.
+            </p>
+          </div>
+          
+          {/* Graphic right side */}
+          <div className="hidden lg:flex w-full lg:w-[350px] relative justify-end items-center z-10">
+                <motion.div 
+                    animate={{ rotate: [0, 8, 0], y: [0, -10, 0] }} 
+                    transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                    className="w-56 bg-[#ff60b6] border-4 border-black p-6 shadow-neo flex flex-col items-center gap-3 rotate-[5deg] hover:rotate-[0deg] transition-all"
+                >
+                    <MessageCircle size={64} className="text-black" strokeWidth={1.5} />
+                    <div className="w-full text-center border-t-4 border-black pt-2 mt-2">
+                         <span className="font-black text-black uppercase tracking-tighter text-sm">Say Hello!</span>
+                    </div>
+                </motion.div>
+          </div>
       </div>
-      <p className="text-slate-500 dark:text-slate-400 max-w-lg mb-8">
-        I&apos;m currently available for freelance work and open to discussing new projects. Let&apos;s create something amazing together.
-      </p>
-      <hr className="border-dashed border-slate-300 dark:border-slate-700 mb-8" />
+      <hr className="border-4 border-black dark:border-white mb-8" />
 
       {/* Cards Grid */}
       <div className="grid md:grid-cols-2 gap-6" style={{ perspective: "1000px" }}>

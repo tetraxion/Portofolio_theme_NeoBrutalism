@@ -28,8 +28,7 @@ export const Sidebar = () => {
     return (
         <>
             {/* MOBILE NAVBAR */}
-            {/* Peningkatan: Latar belakang glassmorphism yang lebih terasa */}
-            <div className="flex md:hidden items-center justify-between p-4 fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800">
+            <div className="flex md:hidden items-center justify-between p-4 fixed top-0 left-0 right-0 z-50 bg-[#ff60b6] dark:bg-pink-600 border-b-4 border-black text-black dark:text-white">
                 {/* Left */}
                 <div className="flex items-center gap-2">
                     <Image
@@ -37,30 +36,15 @@ export const Sidebar = () => {
                         height={32}
                         src="/image/foto_prib.webp"
                         alt="Foto Pribadi"
-                        className="w-8 h-8 rounded-full object-cover"
+                        className="w-8 h-8 rounded-full object-cover border-2 border-black"
                     />
-                    <span className="font-bold">Dwi Lutfi</span>
-                    <VscVerifiedFilled size={20} className="text-blue-500" />
+                    <span className="font-black italic uppercase tracking-tighter text-sm">Dwi Lutfi T.I</span>
+                    <VscVerifiedFilled size={20} className="text-black dark:text-white" />
                 </div>
 
                 {/* Right */}
                 <div className="flex items-center gap-3">
-                    <button
-                        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                        className="p-2 rounded-full transition-colors duration-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-                    >
-                        <AnimatePresence mode="wait" initial={false}>
-                             <motion.div
-                                key={theme}
-                                initial={{ y: -20, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                exit={{ y: 20, opacity: 0 }}
-                                transition={{ duration: 0.2 }}
-                            >
-                                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                            </motion.div>
-                        </AnimatePresence>
-                    </button>
+
 
                     <button
                         onClick={toggleSidebar}
@@ -79,8 +63,7 @@ export const Sidebar = () => {
                         initial={{ x: "-100%" }}
                         animate={{ x: 0 }}
                         exit={{ x: "-100%" }}
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                        className="fixed top-0 left-0 w-64 h-screen z-40 p-6 pt-20 shadow-xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-r border-slate-200 dark:border-slate-800 md:hidden"
+                        className="fixed top-0 left-0 w-64 h-screen z-40 p-6 pt-20 shadow-neo bg-[#fffbea] dark:bg-slate-900 border-r-4 border-black md:hidden"
                     >
                         <SidebarContent
                             pathname={pathname}
@@ -93,7 +76,7 @@ export const Sidebar = () => {
             </AnimatePresence>
 
             {/* DESKTOP SIDEBAR */}
-            <aside className="hidden md:flex flex-col w-64 p-6 h-screen sticky top-0 border-r border-slate-200 dark:border-slate-800">
+            <aside className="hidden md:flex flex-col w-64 p-6 h-screen sticky top-0 border-r-4 border-black dark:border-white bg-[#fffbea] dark:bg-[#09090b]">
                 <SidebarContent pathname={pathname} theme={theme} setTheme={setTheme} />
             </aside>
 
@@ -129,43 +112,28 @@ function SidebarContent({
     return (
         <div className="flex flex-col h-full">
             <div className="my-5 flex flex-col items-center text-center">
-                 {/* Profil Image (Clean) */}
-                <div className="p-1 rounded-full border border-slate-200 dark:border-slate-800 hidden md:block">
+                 {/* Profil Image (Neo) */}
+                <div className="p-1 rounded-full border-4 border-black dark:border-white bg-[#a3ff12] dark:bg-lime-500 hidden md:block shadow-neo">
                     <Image
                         src="/image/foto_prib.webp"
                         alt="Foto Pribadi"
                         width={80}
                         height={80}
                         priority={true}
-                        className="w-20 h-20 object-cover rounded-full border-2 border-white dark:border-slate-900"
+                        className="w-20 h-20 object-cover rounded-full border-4 border-black"
                     />
                 </div>
                 <Link
                     href="/"
-                    className="hidden md:block text-xl font-bold mt-3 transition-colors duration-300 text-slate-800 dark:text-slate-100"
+                    className="hidden md:block text-lg font-black uppercase tracking-tighter mt-3 transition-colors duration-300 text-black dark:text-white"
                 >
-                    Dwi Lutfi
+                    Dwi Lutfi Taufiq Ihsani
                 </Link>
-                <p className="hidden md:block text-sm text-slate-500 dark:text-slate-400">@tetraxion</p>
-                <button
-                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                    className="cursor-pointer hidden md:flex items-center justify-center w-10 h-10 rounded-full mt-4 transition-all duration-300 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600"
-                >
-                     <AnimatePresence mode="wait" initial={false}>
-                         <motion.div
-                            key={theme}
-                            initial={{ rotate: -90, scale: 0, opacity: 0 }}
-                            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                            exit={{ rotate: 90, scale: 0, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                        >
-                            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                        </motion.div>
-                    </AnimatePresence>
-                </button>
+                <p className="hidden md:block text-sm font-bold bg-black text-white dark:bg-white dark:text-black px-2 py-0.5 mt-1 rotate-[-2deg]">@tetraxion</p>
+
             </div>
 
-            <hr className="mb-5 border-t border-slate-200 dark:border-slate-700" />
+            <hr className="mb-8 border-t-4 border-black dark:border-white mt-6" />
 
             <nav className="flex-grow">
                 <ul className="space-y-2">
@@ -178,13 +146,13 @@ function SidebarContent({
                                 <Link
                                     href={item.path}
                                     onClick={onClose}
-                                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 group ${
+                                    className={`flex items-center gap-3 px-4 py-3 rounded-none border-4 border-black transition-all duration-200 group ${
                                         isActive
-                                            ? "bg-blue-600 text-white font-semibold"
-                                            : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                            ? "bg-[#12d8ff] dark:bg-cyan-500 text-black font-black shadow-neo translate-x-[-2px] translate-y-[-2px]"
+                                            : "bg-white dark:bg-slate-800 text-black dark:text-white font-bold hover:bg-[#a3ff12] dark:hover:bg-lime-500 hover:shadow-neo hover:translate-x-[-2px] hover:translate-y-[-2px]"
                                     }`}
                                 >
-                                    <span className={isActive ? "text-white" : "text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200"}>
+                                    <span className="text-black dark:text-white">
                                         {item.icon}
                                     </span>
                                     <span className="font-medium text-sm">{item.name}</span>
@@ -196,16 +164,15 @@ function SidebarContent({
             </nav>
 
             <div className="mt-auto">
-                <hr className="my-5 border-t border-slate-200 dark:border-slate-700" />
-                <div className="text-center text-slate-500 dark:text-slate-400">
-                    <div className="flex justify-center gap-6 mb-4">
-                        {/* Peningkatan: Ikon sosial dengan warna hover */}
-                        <a href="mailto:lutfid955@gmail.com" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-red-500"><SiGmail size={22} /></a>
-                        <a href="https://www.linkedin.com/in/dwi-lutfi-988026277/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-blue-600"><FaLinkedin size={22} /></a>
-                        <a href="https://instagram.com/lutfid955" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-pink-500"><FaInstagram size={22} /></a>
-                        <a href="https://github.com/tetraxion" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"><FaGithub size={22} /></a>
+                <hr className="my-5 border-t-4 border-black dark:border-white" />
+                <div className="text-center text-black dark:text-white">
+                    <div className="flex justify-center gap-3 mb-4">
+                        <a href="mailto:lutfid955@gmail.com" target="_blank" rel="noopener noreferrer" className="p-2 border-2 border-black dark:border-white hover:bg-[#ff60b6] transition-colors text-black dark:text-white"><SiGmail size={18} /></a>
+                        <a href="https://www.linkedin.com/in/dwi-lutfi-988026277/" target="_blank" rel="noopener noreferrer" className="p-2 border-2 border-black dark:border-white hover:bg-[#12d8ff] transition-colors text-black dark:text-white"><FaLinkedin size={18} /></a>
+                        <a href="https://instagram.com/lutfid955" target="_blank" rel="noopener noreferrer" className="p-2 border-2 border-black dark:border-white hover:bg-[#a3ff12] transition-colors text-black dark:text-white"><FaInstagram size={18} /></a>
+                        <a href="https://github.com/tetraxion" target="_blank" rel="noopener noreferrer" className="p-2 border-2 border-black dark:border-white hover:bg-[#ffdd00] transition-colors text-black dark:text-white"><FaGithub size={18} /></a>
                     </div>
-                    <p className="text-xs">&copy; {new Date().getFullYear()} Dwi Lutfi</p>
+                    <p className="text-xs font-black uppercase tracking-tighter">&copy; {new Date().getFullYear()} Dwi Lutfi</p>
                 </div>
             </div>
         </div>
