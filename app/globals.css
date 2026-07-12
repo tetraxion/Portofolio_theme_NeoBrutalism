@@ -12,6 +12,7 @@
 @layer base {
   :root {
     /* Light mode (default) */
+    --neo-shadow: rgba(0,0,0,1);
     --background: 210 40% 98%;        /* slate-100 */
     --foreground: 222 47% 11%;        /* slate-900 */
 
@@ -45,8 +46,9 @@
 
   .dark {
     /* Dark mode */
-    --background: 215 28% 17%;        /* slate-800 */
-    --foreground: 0 0% 98%;           /* slate-100 */
+    --neo-shadow: rgba(255,255,255,1);
+    --background: 0 0% 4%;            /* very dark */
+    --foreground: 0 0% 100%;          /* white */
 
     --card: 215 28% 20%;              /* slate-700 */
     --card-foreground: 0 0% 98%;
@@ -84,9 +86,9 @@
     @apply bg-background text-foreground;
   }
 
-  /* Card */
+  /* Card - Neobrutalism */
   .card {
-    @apply bg-card text-card-foreground border rounded-lg shadow-sm p-4;
+    @apply bg-card text-card-foreground border-4 border-black p-4 shadow-neo;
   }
 
   @screen md {
