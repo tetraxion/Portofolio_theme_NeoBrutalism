@@ -68,14 +68,14 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full overflow-x-hidden transition-colors duration-300`}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          {/* Subtle Professional Background */}
-          <div className="fixed inset-0 z-[-1] pointer-events-none bg-slate-50 dark:bg-[#09090b] transition-colors duration-300">
-            {/* Dot Pattern */}
-            <div className="absolute inset-0 bg-dot-black/[0.05] dark:bg-dot-white/[0.05] [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_100%)]"></div>
+        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false}>
+          {/* Neobrutalism Background */}
+          <div className="fixed inset-0 z-[-1] pointer-events-none bg-[#fffbea] dark:bg-[#09090b] transition-colors duration-300">
+            {/* Dot Pattern - Keep it but make it darker for neo feel */}
+            <div className="absolute inset-0 bg-dot-black/[0.1] dark:bg-dot-white/[0.1] [mask-image:radial-gradient(ellipse_at_center,black_70%,transparent_100%)]"></div>
           </div>
           
-          <div className="flex min-h-screen max-w-7xl mx-auto w-full relative z-0">
+          <div className="flex min-h-screen max-w-7xl mx-auto w-full relative z-0 md:border-x-4 md:border-black dark:md:border-white bg-white dark:bg-[#09090b] shadow-neo-lg">
             <Sidebar />
             <main className="flex-1 w-full pt-16 md:pt-0 min-w-0">
               <ClientWrapper>

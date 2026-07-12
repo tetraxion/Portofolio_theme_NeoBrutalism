@@ -19,8 +19,8 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
     const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
     const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
 
-    const buttonBase = "relative overflow-hidden rounded-xl border shadow-sm hover:shadow-md transition-all duration-300 cursor-target group";
-    const buttonLight = "border-slate-200 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm hover:border-slate-300 dark:hover:border-slate-500";
+    const buttonBase = "relative overflow-hidden border-4 border-black dark:border-white shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-target group";
+    const buttonLight = "bg-white dark:bg-slate-900";
 
     return (
         <section className="max-w-4xl mx-auto md:px-6 md:py-12">
@@ -33,7 +33,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
             >
                 <button
                     onClick={() => router.back()}
-                    className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white ${buttonBase} ${buttonLight}`}
+                    className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-black uppercase tracking-tighter text-black dark:text-white ${buttonBase} ${buttonLight}`}
                 >
                     <span className="relative z-0 flex items-center gap-2">
                         <FaArrowLeft size={12} />
@@ -50,14 +50,14 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                 className="mb-8"
             >
                 <div className="flex items-center gap-3 mb-4">
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30">
+                    <span className="text-xs font-black uppercase tracking-tighter px-3 py-1 border-2 border-black bg-[#a3ff12] text-black shadow-neo">
                         {project.category}
                     </span>
                 </div>
-                <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+                <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-black dark:text-white mb-4">
                     {project.title}
                 </h1>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
+                <p className="text-black/70 dark:text-white/70 font-bold leading-relaxed max-w-3xl">
                     {project.description}
                 </p>
             </motion.header>
@@ -74,7 +74,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`px-5 py-2.5 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 ${buttonBase} ${buttonLight}`}
+                        className={`px-5 py-2.5 flex items-center gap-2 text-sm font-black uppercase tracking-tighter text-black dark:text-white ${buttonBase} ${buttonLight}`}
                     >
                         <FaGithub /> Source Code
                     </a>
@@ -85,7 +85,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                         href={project.playstore}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`px-5 py-2.5 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 ${buttonBase} ${buttonLight}`}
+                        className={`px-5 py-2.5 flex items-center gap-2 text-sm font-black uppercase tracking-tighter text-black dark:text-white ${buttonBase} ${buttonLight}`}
                     >
                         <FaGooglePlay /> Play Store
                     </a>
@@ -96,7 +96,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                         href={project.appstore}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`px-5 py-2.5 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 ${buttonBase} ${buttonLight}`}
+                        className={`px-5 py-2.5 flex items-center gap-2 text-sm font-black uppercase tracking-tighter text-black dark:text-white ${buttonBase} ${buttonLight}`}
                     >
                         <FaAppStore /> App Store
                     </a>
@@ -107,20 +107,20 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                         href={project.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 flex items-center gap-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 cursor-target"
+                        className="px-5 py-2.5 flex items-center gap-2 text-sm font-black uppercase tracking-tighter text-black bg-[#a3ff12] border-4 border-black shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-target"
                     >
                         <BsRocketTakeoff /> Live Demo
                     </a>
                 )}
 
                 {!project.github && !project.playstore && !project.appstore && !project.website && (
-                    <span className={`px-5 py-2.5 flex items-center gap-2 text-sm font-medium text-slate-400 cursor-not-allowed ${buttonBase} border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50`}>
+                    <span className={`px-5 py-2.5 flex items-center gap-2 text-sm font-black uppercase tracking-tighter text-black/50 cursor-not-allowed border-4 border-black/30 bg-slate-100 dark:bg-slate-800`}>
                         <FaLock size={12} /> Private Project
                     </span>
                 )}
 
                 {!project.github && (project.website || project.playstore || project.appstore) && (
-                    <span className={`px-5 py-2.5 flex items-center gap-2 text-sm font-medium text-slate-400 cursor-not-allowed ${buttonBase} border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50`}>
+                    <span className={`px-5 py-2.5 flex items-center gap-2 text-sm font-black uppercase tracking-tighter text-black/50 cursor-not-allowed border-4 border-black/30 bg-slate-100 dark:bg-slate-800`}>
                         <FaLock size={12} /> Private Source
                     </span>
                 )}
@@ -131,7 +131,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="relative w-full h-[280px] md:h-[450px] mb-12 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-lg group"
+                className="relative w-full h-[280px] md:h-[450px] mb-12 overflow-hidden border-4 border-black dark:border-white shadow-neo-lg group"
             >
                 <Image
                     src={project.image}
@@ -140,7 +140,6 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                     priority={true}
                     className="object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
             </motion.div>
 
             {/* Technologies */}
@@ -150,12 +149,12 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
             >
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-5">
+                <h2 className="text-sm font-black uppercase tracking-widest text-black dark:text-white mb-5">
                     Built With
                 </h2>
                 <div className="flex flex-wrap gap-3">
                     {project.tech.map((icon, i) => (
-                        <span key={i} className="relative overflow-hidden text-2xl p-3 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm hover:border-slate-300 dark:hover:border-slate-500 shadow-sm hover:shadow-md transition-all duration-300 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white group/icon">
+                        <span key={i} className="text-2xl p-3 border-4 border-black dark:border-white bg-[#ffdd00] text-black shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
                             <span className="relative z-0">{icon}</span>
                         </span>
                     ))}
@@ -167,9 +166,9 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.5 }}
-                className="border-t border-slate-200 dark:border-slate-700/60 pt-10"
+                className="border-t-4 border-black dark:border-white pt-10"
             >
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-5">
+                <h2 className="text-sm font-black uppercase tracking-widest text-black dark:text-white mb-5">
                     Other Projects
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -178,12 +177,12 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                             onClick={() => router.push(prevProject.link)}
                             className={`p-5 text-left flex items-center gap-4 group cursor-target ${buttonBase} ${buttonLight}`}
                         >
-                            <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700/60 shrink-0 z-0">
+                            <div className="relative w-12 h-12 overflow-hidden border-2 border-black shrink-0 z-0">
                                 <Image src={prevProject.image} alt={prevProject.title} fill className="object-cover" />
                             </div>
                             <div className="relative flex-1 min-w-0 z-0">
-                                <p className="text-xs text-slate-400 mb-0.5">← Previous</p>
-                                <p className="text-sm font-semibold text-slate-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{prevProject.title}</p>
+                                <p className="text-xs font-black uppercase tracking-tighter text-black/50 dark:text-white/50 mb-0.5">← Previous</p>
+                                <p className="text-sm font-black uppercase tracking-tighter text-black dark:text-white truncate group-hover:text-blue-600 transition-colors">{prevProject.title}</p>
                             </div>
                         </button>
                     )}
@@ -193,10 +192,10 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
                             className={`p-5 text-right flex items-center gap-4 group cursor-target ${prevProject ? '' : 'md:col-start-2'} ${buttonBase} ${buttonLight}`}
                         >
                             <div className="relative flex-1 min-w-0 z-0">
-                                <p className="text-xs text-slate-400 mb-0.5">Next →</p>
-                                <p className="text-sm font-semibold text-slate-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{nextProject.title}</p>
+                                <p className="text-xs font-black uppercase tracking-tighter text-black/50 dark:text-white/50 mb-0.5">Next →</p>
+                                <p className="text-sm font-black uppercase tracking-tighter text-black dark:text-white truncate group-hover:text-blue-600 transition-colors">{nextProject.title}</p>
                             </div>
-                            <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700/60 shrink-0 z-0">
+                            <div className="relative w-12 h-12 overflow-hidden border-2 border-black shrink-0 z-0">
                                 <Image src={nextProject.image} alt={nextProject.title} fill className="object-cover" />
                             </div>
                         </button>

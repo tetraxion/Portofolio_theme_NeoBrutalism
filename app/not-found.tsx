@@ -10,31 +10,34 @@ export default function NotFound() {
       <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
         {/* Icon Container */}
         <div className="relative mb-8">
-          <div className="relative w-24 h-24 bg-slate-100 dark:bg-slate-800/50 rounded-3xl border border-slate-200 dark:border-slate-700/60 flex items-center justify-center shadow-sm">
-            <SearchX className="w-10 h-10 text-slate-400 dark:text-slate-500" />
+          <div className="relative w-24 h-24 bg-[#ff60b6] border-4 border-black flex items-center justify-center shadow-neo-lg">
+            <SearchX className="w-10 h-10 text-black" />
           </div>
         </div>
 
         {/* Text Content */}
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-          404 - Page Not Found
+        <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter text-black dark:text-white mb-4">
+          404
         </h1>
-        <p className="text-lg text-slate-600 dark:text-slate-400 max-w-lg mx-auto mb-10 leading-relaxed">
-          Oops! It seems you've ventured into the unknown. The page you're looking for has either been moved, deleted, or never existed in the first place.
+        <p className="text-2xl font-black uppercase tracking-tighter text-black dark:text-white mb-2">
+          Page Not Found
+        </p>
+        <p className="text-lg font-bold text-black/70 dark:text-white/70 max-w-lg mx-auto mb-10 leading-relaxed">
+          Oops! It seems you&apos;ve ventured into the unknown. The page you&apos;re looking for has either been moved, deleted, or never existed.
         </p>
 
         {/* Actions */}
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <Link 
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-md hover:shadow-lg transition-all duration-300 cursor-target"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 border-4 border-black bg-[#a3ff12] text-black font-black uppercase tracking-tighter shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-target"
           >
             <Home size={18} />
             Back to Home
           </Link>
           <button 
             onClick={() => window.history.back()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-all duration-300 cursor-target"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 border-4 border-black dark:border-white bg-white dark:bg-slate-900 text-black dark:text-white font-black uppercase tracking-tighter shadow-neo hover:shadow-neo-hover hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[#ffdd00] transition-all cursor-target"
           >
             <ArrowLeft size={18} />
             Go Back
